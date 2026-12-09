@@ -1,0 +1,23 @@
+header:
+  license:
+    spdx-id: Apache-2.0
+    copyright-owner: KubeArmor
+    content: |
+      SPDX-License-Identifier: Apache-2.0
+
+  paths:
+    - "**/*.proto"
+    - "**/*.go"
+    - "**/*.sh"
+    - "**/Makefile"
+
+  paths-ignore:
+    - "golang/*.pb.go"
+    - "python/*_pb2.py"
+    - "python/*_pb2.pyi"
+
+  comment: on-failure
+
+dependency:
+  files:
+    - golang/go.mod

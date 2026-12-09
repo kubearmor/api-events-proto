@@ -1,0 +1,4 @@
+[codespell]
+skip = .git,*.pb.go,go.sum,*_pb2.py,*_pb2.pyi
+ignore-words-list = rcode,pyi
+quiet-level = 2

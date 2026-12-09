@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Authors of KubeArmor
+
+syntax = "proto3";
+
+package protobuf;
+
+option go_package = "github.com/kubearmor/api-events-proto/golang";
+
+message APIClassifierRequest {
+  repeated string API = 1;
+}
+
+message APIClassifierResponse {
+  map<string, uint64> APIs = 1;
+}
+
+service APIClassifier {
+  rpc ClassifyAPIs(stream APIClassifierRequest) returns (stream APIClassifierResponse);
+}
