@@ -1,0 +1,57 @@
+name: Protobuf & Bindings CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: read-all
+
+jobs:
+  verify-proto:
+    name: Validate Protobuf Schemas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+
+      - name: Validate .proto syntax
+        run: protoc --descriptor_set_out=/dev/null api_events.proto api_events_metrics.proto
+
+  verify-golang:
+    name: Verify Go Bindings
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: "golang/go.mod"
+
+      - name: Build and vet Go package
+        working-directory: golang
+        run: |
+          go build ./...
+          go vet ./...
+
+      - name: Check go.mod and go.sum are tidy
+        working-directory: golang
+        run: |
+          go mod tidy
+          git diff --exit-code go.mod go.sum
+
+  verify-python:
+    name: Verify Python Bindings
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check Python syntax
+        run: python3 -m py_compile python/*.py
