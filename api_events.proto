@@ -169,6 +169,16 @@ message EnvoyMetrics {
   map<string, MetricValue> metrics = 21;
 }
 
+service APIEventsService {
+  rpc GetAPILog(ClientInfo) returns (stream APILog) {
+    option deprecated = true;
+  }
+  rpc GetAPIEvent(ClientInfo) returns (stream APIEvent);
+  rpc SendAPIEvent(APIEvent) returns (APIEvent);
+  rpc GetAPIMetrics(ClientInfo) returns (stream APIMetrics);
+  rpc GetEnvoyMetrics(ClientInfo) returns (stream EnvoyMetrics);
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // KubeArmor API Observer — extension types
 // ═══════════════════════════════════════════════════════════════════════════
