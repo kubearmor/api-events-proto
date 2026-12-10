@@ -1491,7 +1491,13 @@ const file_api_events_proto_rawDesc = "" +
 	"\rrequest_count\x18\x03 \x01(\x04R\frequestCount\x12$\n" +
 	"\x0eavg_latency_ms\x18\x04 \x01(\x01R\favgLatencyMs\x12$\n" +
 	"\x0ep95_latency_ms\x18\x05 \x01(\x01R\fp95LatencyMs\x12$\n" +
-	"\x0ep99_latency_ms\x18\x06 \x01(\x01R\fp99LatencyMs2\x9d\x01\n" +
+	"\x0ep99_latency_ms\x18\x06 \x01(\x01R\fp99LatencyMs2\xc3\x02\n" +
+	"\x10APIEventsService\x12:\n" +
+	"\tGetAPILog\x12\x14.protobuf.ClientInfo\x1a\x10.protobuf.APILog\"\x03\x88\x02\x010\x01\x129\n" +
+	"\vGetAPIEvent\x12\x14.protobuf.ClientInfo\x1a\x12.protobuf.APIEvent0\x01\x126\n" +
+	"\fSendAPIEvent\x12\x12.protobuf.APIEvent\x1a\x12.protobuf.APIEvent\x12=\n" +
+	"\rGetAPIMetrics\x12\x14.protobuf.ClientInfo\x1a\x14.protobuf.APIMetrics0\x01\x12A\n" +
+	"\x0fGetEnvoyMetrics\x12\x14.protobuf.ClientInfo\x1a\x16.protobuf.EnvoyMetrics0\x012\x9d\x01\n" +
 	"\x12APIObserverService\x12>\n" +
 	"\fGetAPIEvents\x12\x18.protobuf.APIEventFilter\x1a\x12.protobuf.APIEvent0\x01\x12G\n" +
 	"\rGetAPIMetrics\x12\x18.protobuf.MetricsRequest\x1a\x1c.protobuf.APIObserverMetricsB.Z,github.com/kubearmor/api-events-proto/golangb\x06proto3"
@@ -1561,12 +1567,22 @@ var file_api_events_proto_depIdxs = []int32{
 	15, // 18: protobuf.APIObserverMetrics.top_endpoints:type_name -> protobuf.EndpointMetric
 	27, // 19: protobuf.APIObserverMetrics.avg_latency_by_endpoint:type_name -> protobuf.APIObserverMetrics.AvgLatencyByEndpointEntry
 	10, // 20: protobuf.EnvoyMetrics.MetricsEntry.value:type_name -> protobuf.MetricValue
-	12, // 21: protobuf.APIObserverService.GetAPIEvents:input_type -> protobuf.APIEventFilter
-	13, // 22: protobuf.APIObserverService.GetAPIMetrics:input_type -> protobuf.MetricsRequest
-	2,  // 23: protobuf.APIObserverService.GetAPIEvents:output_type -> protobuf.APIEvent
-	14, // 24: protobuf.APIObserverService.GetAPIMetrics:output_type -> protobuf.APIObserverMetrics
-	23, // [23:25] is the sub-list for method output_type
-	21, // [21:23] is the sub-list for method input_type
+	0,  // 21: protobuf.APIEventsService.GetAPILog:input_type -> protobuf.ClientInfo
+	0,  // 22: protobuf.APIEventsService.GetAPIEvent:input_type -> protobuf.ClientInfo
+	2,  // 23: protobuf.APIEventsService.SendAPIEvent:input_type -> protobuf.APIEvent
+	0,  // 24: protobuf.APIEventsService.GetAPIMetrics:input_type -> protobuf.ClientInfo
+	0,  // 25: protobuf.APIEventsService.GetEnvoyMetrics:input_type -> protobuf.ClientInfo
+	12, // 26: protobuf.APIObserverService.GetAPIEvents:input_type -> protobuf.APIEventFilter
+	13, // 27: protobuf.APIObserverService.GetAPIMetrics:input_type -> protobuf.MetricsRequest
+	1,  // 28: protobuf.APIEventsService.GetAPILog:output_type -> protobuf.APILog
+	2,  // 29: protobuf.APIEventsService.GetAPIEvent:output_type -> protobuf.APIEvent
+	2,  // 30: protobuf.APIEventsService.SendAPIEvent:output_type -> protobuf.APIEvent
+	9,  // 31: protobuf.APIEventsService.GetAPIMetrics:output_type -> protobuf.APIMetrics
+	11, // 32: protobuf.APIEventsService.GetEnvoyMetrics:output_type -> protobuf.EnvoyMetrics
+	2,  // 33: protobuf.APIObserverService.GetAPIEvents:output_type -> protobuf.APIEvent
+	14, // 34: protobuf.APIObserverService.GetAPIMetrics:output_type -> protobuf.APIObserverMetrics
+	28, // [28:35] is the sub-list for method output_type
+	21, // [21:28] is the sub-list for method input_type
 	21, // [21:21] is the sub-list for extension type_name
 	21, // [21:21] is the sub-list for extension extendee
 	0,  // [0:21] is the sub-list for field type_name
@@ -1585,7 +1601,7 @@ func file_api_events_proto_init() {
 			NumEnums:      0,
 			NumMessages:   28,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_api_events_proto_goTypes,
 		DependencyIndexes: file_api_events_proto_depIdxs,

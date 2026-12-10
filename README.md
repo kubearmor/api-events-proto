@@ -6,7 +6,7 @@ Protocol Buffer (`.proto`) definitions and generated language bindings for API o
 
 ```text
 .
-├── api_events.proto          # Core APIEvent, DNS, and APIObserverService gRPC definitions
+├── api_events.proto          # Core APIEvent, DNS, APIEventsService, and APIObserverService gRPC definitions
 ├── api_events_metrics.proto  # APIClassifier gRPC definitions
 ├── golang/                   # Generated Go bindings (module: github.com/kubearmor/api-events-proto/golang)
 ├── python/                   # Generated Python bindings and type stubs (.py, .pyi)

@@ -22,6 +22,276 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	APIEventsService_GetAPILog_FullMethodName       = "/protobuf.APIEventsService/GetAPILog"
+	APIEventsService_GetAPIEvent_FullMethodName     = "/protobuf.APIEventsService/GetAPIEvent"
+	APIEventsService_SendAPIEvent_FullMethodName    = "/protobuf.APIEventsService/SendAPIEvent"
+	APIEventsService_GetAPIMetrics_FullMethodName   = "/protobuf.APIEventsService/GetAPIMetrics"
+	APIEventsService_GetEnvoyMetrics_FullMethodName = "/protobuf.APIEventsService/GetEnvoyMetrics"
+)
+
+// APIEventsServiceClient is the client API for APIEventsService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type APIEventsServiceClient interface {
+	// Deprecated: Do not use.
+	GetAPILog(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[APILog], error)
+	GetAPIEvent(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[APIEvent], error)
+	SendAPIEvent(ctx context.Context, in *APIEvent, opts ...grpc.CallOption) (*APIEvent, error)
+	GetAPIMetrics(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[APIMetrics], error)
+	GetEnvoyMetrics(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[EnvoyMetrics], error)
+}
+
+type aPIEventsServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewAPIEventsServiceClient(cc grpc.ClientConnInterface) APIEventsServiceClient {
+	return &aPIEventsServiceClient{cc}
+}
+
+// Deprecated: Do not use.
+func (c *aPIEventsServiceClient) GetAPILog(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[APILog], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &APIEventsService_ServiceDesc.Streams[0], APIEventsService_GetAPILog_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ClientInfo, APILog]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetAPILogClient = grpc.ServerStreamingClient[APILog]
+
+func (c *aPIEventsServiceClient) GetAPIEvent(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[APIEvent], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &APIEventsService_ServiceDesc.Streams[1], APIEventsService_GetAPIEvent_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ClientInfo, APIEvent]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetAPIEventClient = grpc.ServerStreamingClient[APIEvent]
+
+func (c *aPIEventsServiceClient) SendAPIEvent(ctx context.Context, in *APIEvent, opts ...grpc.CallOption) (*APIEvent, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(APIEvent)
+	err := c.cc.Invoke(ctx, APIEventsService_SendAPIEvent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aPIEventsServiceClient) GetAPIMetrics(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[APIMetrics], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &APIEventsService_ServiceDesc.Streams[2], APIEventsService_GetAPIMetrics_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ClientInfo, APIMetrics]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetAPIMetricsClient = grpc.ServerStreamingClient[APIMetrics]
+
+func (c *aPIEventsServiceClient) GetEnvoyMetrics(ctx context.Context, in *ClientInfo, opts ...grpc.CallOption) (grpc.ServerStreamingClient[EnvoyMetrics], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &APIEventsService_ServiceDesc.Streams[3], APIEventsService_GetEnvoyMetrics_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ClientInfo, EnvoyMetrics]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetEnvoyMetricsClient = grpc.ServerStreamingClient[EnvoyMetrics]
+
+// APIEventsServiceServer is the server API for APIEventsService service.
+// All implementations must embed UnimplementedAPIEventsServiceServer
+// for forward compatibility.
+type APIEventsServiceServer interface {
+	// Deprecated: Do not use.
+	GetAPILog(*ClientInfo, grpc.ServerStreamingServer[APILog]) error
+	GetAPIEvent(*ClientInfo, grpc.ServerStreamingServer[APIEvent]) error
+	SendAPIEvent(context.Context, *APIEvent) (*APIEvent, error)
+	GetAPIMetrics(*ClientInfo, grpc.ServerStreamingServer[APIMetrics]) error
+	GetEnvoyMetrics(*ClientInfo, grpc.ServerStreamingServer[EnvoyMetrics]) error
+	mustEmbedUnimplementedAPIEventsServiceServer()
+}
+
+// UnimplementedAPIEventsServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedAPIEventsServiceServer struct{}
+
+func (UnimplementedAPIEventsServiceServer) GetAPILog(*ClientInfo, grpc.ServerStreamingServer[APILog]) error {
+	return status.Error(codes.Unimplemented, "method GetAPILog not implemented")
+}
+func (UnimplementedAPIEventsServiceServer) GetAPIEvent(*ClientInfo, grpc.ServerStreamingServer[APIEvent]) error {
+	return status.Error(codes.Unimplemented, "method GetAPIEvent not implemented")
+}
+func (UnimplementedAPIEventsServiceServer) SendAPIEvent(context.Context, *APIEvent) (*APIEvent, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendAPIEvent not implemented")
+}
+func (UnimplementedAPIEventsServiceServer) GetAPIMetrics(*ClientInfo, grpc.ServerStreamingServer[APIMetrics]) error {
+	return status.Error(codes.Unimplemented, "method GetAPIMetrics not implemented")
+}
+func (UnimplementedAPIEventsServiceServer) GetEnvoyMetrics(*ClientInfo, grpc.ServerStreamingServer[EnvoyMetrics]) error {
+	return status.Error(codes.Unimplemented, "method GetEnvoyMetrics not implemented")
+}
+func (UnimplementedAPIEventsServiceServer) mustEmbedUnimplementedAPIEventsServiceServer() {}
+func (UnimplementedAPIEventsServiceServer) testEmbeddedByValue()                          {}
+
+// UnsafeAPIEventsServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to APIEventsServiceServer will
+// result in compilation errors.
+type UnsafeAPIEventsServiceServer interface {
+	mustEmbedUnimplementedAPIEventsServiceServer()
+}
+
+func RegisterAPIEventsServiceServer(s grpc.ServiceRegistrar, srv APIEventsServiceServer) {
+	// If the following call panics, it indicates UnimplementedAPIEventsServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&APIEventsService_ServiceDesc, srv)
+}
+
+func _APIEventsService_GetAPILog_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(ClientInfo)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(APIEventsServiceServer).GetAPILog(m, &grpc.GenericServerStream[ClientInfo, APILog]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetAPILogServer = grpc.ServerStreamingServer[APILog]
+
+func _APIEventsService_GetAPIEvent_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(ClientInfo)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(APIEventsServiceServer).GetAPIEvent(m, &grpc.GenericServerStream[ClientInfo, APIEvent]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetAPIEventServer = grpc.ServerStreamingServer[APIEvent]
+
+func _APIEventsService_SendAPIEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(APIEvent)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIEventsServiceServer).SendAPIEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: APIEventsService_SendAPIEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIEventsServiceServer).SendAPIEvent(ctx, req.(*APIEvent))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _APIEventsService_GetAPIMetrics_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(ClientInfo)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(APIEventsServiceServer).GetAPIMetrics(m, &grpc.GenericServerStream[ClientInfo, APIMetrics]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetAPIMetricsServer = grpc.ServerStreamingServer[APIMetrics]
+
+func _APIEventsService_GetEnvoyMetrics_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(ClientInfo)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(APIEventsServiceServer).GetEnvoyMetrics(m, &grpc.GenericServerStream[ClientInfo, EnvoyMetrics]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type APIEventsService_GetEnvoyMetricsServer = grpc.ServerStreamingServer[EnvoyMetrics]
+
+// APIEventsService_ServiceDesc is the grpc.ServiceDesc for APIEventsService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var APIEventsService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "protobuf.APIEventsService",
+	HandlerType: (*APIEventsServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SendAPIEvent",
+			Handler:    _APIEventsService_SendAPIEvent_Handler,
+		},
+	},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "GetAPILog",
+			Handler:       _APIEventsService_GetAPILog_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "GetAPIEvent",
+			Handler:       _APIEventsService_GetAPIEvent_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "GetAPIMetrics",
+			Handler:       _APIEventsService_GetAPIMetrics_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "GetEnvoyMetrics",
+			Handler:       _APIEventsService_GetEnvoyMetrics_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "api_events.proto",
+}
+
+const (
 	APIObserverService_GetAPIEvents_FullMethodName  = "/protobuf.APIObserverService/GetAPIEvents"
 	APIObserverService_GetAPIMetrics_FullMethodName = "/protobuf.APIObserverService/GetAPIMetrics"
 )
