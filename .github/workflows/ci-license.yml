@@ -17,6 +17,6 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Check License Header
-        uses: apache/skywalking-eyes@ed436a5593c63a25f394ea29da61b0ac3731a9fe
+        uses: apache/skywalking-eyes@45b701130730bff3124c5dfdd767cb81a6bd058f
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
